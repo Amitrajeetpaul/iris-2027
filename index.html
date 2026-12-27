@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>When labels lie and pictures blur</title>
+<meta name="description" content="A short narrated film and the full paper: Benchmarking Robustness of Vision Models to Compound Label Noise and Image Corruption. IRIS 2027.">
+<meta property="og:title" content="When labels lie and pictures blur"><meta property="og:description" content="A short film and the full paper. IRIS 2027."><meta property="og:image" content="https://amitrajeetpaul.github.io/iris-2027/poster.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:'Instrument Sans';font-weight:400 700;src:url(fonts/instrument-sans-latin-wght-normal.woff2);font-display:swap}
+:root{color-scheme:dark;--night:#081116;--deep:#102028;--ivory:#fff5e4;--mist:#c3d2d9;--y:#ffc766;--p:#ff6fa9;--b:#85c0ff;--serif:'Instrument Serif',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ivory);font:500 17px/1.5 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.in{max-width:1080px;margin:auto;padding:0 max(18px,4vw)}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.018em;text-wrap:balance;margin:0}
+a,button{color:inherit;font:600 16px 'Instrument Sans',system-ui,sans-serif}
+:is(a,button,video):focus-visible{outline:3px solid var(--y);outline-offset:3px}
+</style></head><body>
+<style>
+.film{max-width:1240px;margin:auto}
+video{display:block;width:100%;aspect-ratio:16/9;background:#04090c}
+.head{padding-top:clamp(22px,4vw,44px);padding-bottom:clamp(30px,5vw,60px)}
+h1{font-size:clamp(42px,8vw,92px);line-height:.98}
+.t2{margin:14px 0 0;font-size:clamp(17px,2vw,21px);max-width:36em}
+.who{margin:12px 0 0;color:var(--mist);font-size:15.5px;max-width:44em}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;text-decoration:none;background:var(--ivory);color:#15100a}
+</style>
+<div class="film"><video id="film" controls playsinline preload="metadata" poster="poster.jpg" src="film.mp4" aria-label="Narrated film about the paper, about three and a half minutes, with subtitles"></video></div>
+<header class="in head"><h1>When labels lie and pictures blur</h1>
+<p class="t2">Benchmarking Robustness of Vision Models to Compound Label Noise and Image Corruption</p>
+<p class="who">Amitrajeet Paul, Mohammed Rayyaan, Manjushree Mahapatra, Madhumirra A, Beekam Sri Koushik Naga Singh, Nivethitha R. SRM Institute of Science and Technology, Ramapuram, Chennai. IRIS 2027.</p>
+<p class="go"><a href="#paper">Read the paper</a></p></header>
+<style>
+.find{background:var(--deep)}
+.find .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(24px,4vw,56px);padding-top:clamp(30px,5vw,60px);padding-bottom:clamp(30px,5vw,60px)}
+.find b{display:block;font:400 clamp(72px,10vw,116px)/.86 var(--serif);letter-spacing:-.03em}
+.find p{margin:14px 0 0;max-width:24em}
+</style>
+<section class="find" aria-label="Main findings"><div class="in">
+<div><b style="color:var(--y)">81%</b><p>of 4,500 results: wrong labels and damaged pictures together hurt less than the sum of the two.</p></div>
+<div><b style="color:var(--b)">1.8</b><p>points average error when you multiply what survives each problem. Adding the losses misses by 3.4. Synthetic label noise.</p></div>
+<div><b style="color:var(--p)">3.6</b><p>points is all that’s left of ResNet-18’s 20.2-point lead over MobileNetV3-Small under both problems, for about 100 times the computing work.</p></div>
+</div></section>
+<style>
+#paper{background:#e9eef0;color:#10181c;padding:clamp(30px,5vw,60px) 0 clamp(40px,6vw,80px)}
+h2{font-size:clamp(34px,5vw,56px);line-height:1}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+#zoom{min-height:46px;padding:0 20px;border-radius:99px;border:2px solid #10181c;background:none;cursor:pointer}
+#zoom[aria-pressed=true]{background:#10181c;color:#fff}
+.note{font-size:15px;max-width:48em;margin:12px 0 24px;color:#37454c}
+#pages{max-width:900px;margin:auto;padding:0 max(0px,2vw)}
+#pages div{overflow-x:auto;margin:0 0 14px;background:#fff}
+#pages img{display:block;width:100%;height:auto}
+.big #pages img{width:clamp(640px,165%,1500px);max-width:none}
+</style>
+<section id="paper"><div class="in"><div class="bar"><h2>The paper</h2><button id="zoom" aria-pressed="false">Larger text</button></div>
+<p class="note">Accepted manuscript, 10 pages, shared by the authors. It isn’t the final published version and doesn’t include later corrections. A link to the published version will be added when it’s out.</p></div>
+<div id="pages"></div></section>
+<script>
+{
+const $=i=>document.getElementById(i);
+$('pages').innerHTML=Array.from({length:10},(_,i)=>`<div><img src="pages/p-${String(i+1).padStart(2,'0')}.webp" width="1170" height="1800" loading="${i<2?'eager':'lazy'}" alt="Paper, page ${i+1} of 10"></div>`).join('');
+$('zoom').onclick=()=>{const on=$('paper').classList.toggle('big');$('zoom').setAttribute('aria-pressed',on);$('zoom').textContent=on?'Fit to screen':'Larger text';
+ if(on)document.querySelectorAll('#pages div').forEach(d=>d.scrollLeft=14)};
+// some phones refuse to stream the file: then load it whole and play that
+const v=$('film');let tried=false;v.addEventListener('error',async()=>{if(tried)return;tried=true;try{const r=await fetch('film.mp4');v.src=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}))}catch(e){}});
+}
+</script></body></html>
